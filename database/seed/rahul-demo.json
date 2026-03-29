@@ -1,0 +1,19 @@
+{
+    "users": [
+        {
+            "id": "rahul_123",
+            "name": "Rahul",
+            "email": "demo@aimoneymentor.com",
+            "password": "demo", 
+            "profile": {
+                "age": 28,
+                "city": "Bengaluru",
+                "income": 30000,
+                "expenses": 20000,
+                "currentSavings": 50000,
+                "debt": 0,
+                "goals": ["Build Emergency Fund", "Start Investing", "Buy a Car"]
+            }
+        }
+    ]
+}

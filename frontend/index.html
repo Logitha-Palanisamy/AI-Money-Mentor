@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Money Mentor</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+      text-align: center;
+    }
+
+    .container {
+      margin-top: 50px;
+    }
+
+    input, select, button {
+      padding: 10px;
+      margin: 10px;
+      width: 200px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .ai-box {
+      background: #e8f0fe;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>AI Money Mentor 💰</h2>
+
+  <input id="salary" placeholder="Salary" />
+  <input id="age" placeholder="Age" />
+
+  <select id="risk">
+    <option value="low">Low Risk</option>
+    <option value="medium">Medium Risk</option>
+    <option value="high">High Risk</option>
+  </select>
+
+  <br>
+  <button onclick="getPlan()">Generate Plan</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+async function getPlan() {
+  const salary = document.getElementById('salary').value;
+  const age = document.getElementById('age').value;
+  const risk = document.getElementById('risk').value;
+
+  const res = await fetch('http://localhost:5001/api/v1/plan', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ salary, age, risk })
+  });
+
+  const data = await res.json();
+
+  document.getElementById('result').innerHTML = `
+    <div class="card">
+      <h3>Income: ₹${data.income}</h3>
+      <p>SIP: ₹${data.allocation.SIP}</p>
+      <p>Savings: ₹${data.allocation.Savings}</p>
+      <p>Expenses: ₹${data.allocation.Expenses}</p>
+
+      <div class="ai-box">
+        <h4>🤖 AI Advice</h4>
+        <p>${data.aiAdvice || "AI not added yet"}</p>
+      </div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
